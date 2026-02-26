@@ -1,0 +1,37 @@
+server:
+  port: 8081  # different from user-service
+
+spring:
+  application:
+    name: auth-service
+  config:
+    import: "configserver:http://localhost:8888"
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # For production, use environment variable: JWT_SECRET
+          # Example: export JWT_SECRET="your-strong-random-secret-here"
+          secret: ${JWT_SECRET:mydevjwtsecretkeymydevjwtsecretkey}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+  endpoint:
+    health:
+      show-details: always
+
+info:
+  app:
+    name: auth-service
+    description: Auth Service for OAuth2/JWT
+    version: 1.0.0
